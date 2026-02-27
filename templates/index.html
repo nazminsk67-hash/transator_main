@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Translator Clone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="material-icons">translate</span>
+                <h1>Translator</h1>
+            </div>
+            <p class="subtitle">Translate text in over 100 languages</p>
+        </header>
+
+        <main class="translator-container">
+            <div class="language-selector">
+                <div class="language-group">
+                    <select id="source-lang" class="language-select">
+                        <option value="auto">Detect Language</option>
+                    </select>
+                    <button id="swap-languages" class="swap-btn" title="Swap languages">
+                        <span class="material-icons">swap_horiz</span>
+                    </button>
+                    <select id="target-lang" class="language-select">
+                        <option value="en">English</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="translation-area">
+                <div class="input-section">
+                    <div class="input-header">
+                        <div class="detected-language" id="detected-lang" style="display: none;">
+                            <span class="material-icons">check_circle</span>
+                            <span id="detected-lang-text"></span>
+                        </div>
+                        <div class="input-actions">
+                            <button id="clear-input" class="action-btn" title="Clear input">
+                                <span class="material-icons">clear</span>
+                            </button>
+                            <button id="voice-input" class="action-btn" title="Voice input">
+                                <span class="material-icons">mic</span>
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="input-text" placeholder="Enter text to translate..." maxlength="5000"></textarea>
+                    <div class="character-count">
+                        <span id="char-count">0</span> / 5000
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <div class="output-header">
+                        <div class="output-language" id="output-lang">
+                            Translation
+                        </div>
+                        <div class="output-actions">
+                            <button id="copy-output" class="action-btn" title="Copy translation">
+                                <span class="material-icons">content_copy</span>
+                            </button>
+                            <button id="speak-output" class="action-btn" title="Listen to translation">
+                                <span class="material-icons">volume_up</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="output-text" class="output-text">
+                        <div class="placeholder">Translation will appear here...</div>
+                    </div>
+                    <div class="translation-info" id="translation-info" style="display: none;">
+                        <div class="confidence" id="confidence"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-indicator" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <span>Translating...</span>
+            </div>
+
+            <div class="recent-translations" id="recent-translations" style="display: none;">
+                <h3>Recent Translations</h3>
+                <div class="translation-history" id="translation-history"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Translator Clone. Built with Python Flask & Web Speech API</p>
+            <div class="features">
+                <span><span class="material-icons">language</span> 100+ Languages</span>
+                <span><span class="material-icons">record_voice_over</span> Voice Output</span>
+                <span><span class="material-icons">auto_fix_high</span> Auto-Detect</span>
+            </div>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
